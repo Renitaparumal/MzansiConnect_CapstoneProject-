@@ -7,5 +7,7 @@ pluggy==1.7.0
 Pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
+scipy==1.18.1
+seaborn==0.13.2
 streamlit==1.68.0
 tzdata==2026.6
