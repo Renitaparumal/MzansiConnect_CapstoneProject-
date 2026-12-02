@@ -161,6 +161,42 @@ writes CSV results under `reports/query_results/`. The database is
 checkpoint answers, including why joining both child tables before aggregation
 inflates revenue and the storage/write costs of indexes.
 
+## Phase 6: visualisation and reporting
+
+The Phase 6 charts use the cleaned exports in `data/processed/`. Generate the
+11 PNGs (including weak and improved examples for the two chart critiques):
+
+```bash
+python reports/generate_phase6.py
+```
+
+Run the one-page Streamlit dashboard with four KPIs and four charts:
+
+```bash
+streamlit run reports/dashboard/app.py
+```
+
+See [reports/figures/](reports/figures/) for the chart set and
+[docs/executive_summary.md](docs/executive_summary.md) for the retention brief.
+All comparisons are descriptive and use synthetic project data.
+
+### Phase 6 checkpoints and critique
+
+- **Which chart would you remove if the audience had two minutes?** The raw
+  churn-count-by-province chart (`03_province_churn_count_weak.png`). Province
+  size drives the counts, so it is less useful for deciding where churn risk is
+  higher; the rate chart with sample sizes is the better use of attention.
+- **How can a non-zero y-axis mislead?** It can make small differences look
+  dramatic or make large differences look negligible. This is illustrated by
+  the January-June revenue charts: the weak truncated version exaggerates the
+  2.4% fall, while the improved version starts at zero.
+- **Critique 1: monthly revenue line.** The truncated vertical scale overstates
+  the visual change. The improved version uses a zero baseline and keeps the
+  measured decline in context.
+- **Critique 2: province churn counts.** Counts mix churn propensity with
+  province population. The improved sorted rate chart excludes groups below
+  200 customers and labels each remaining denominator.
+
 ## Git workflow
 
 Use focused feature branches and pull requests with a summary, rationale,
