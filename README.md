@@ -4,6 +4,24 @@ A five-person Shaper's Data Science Program capstone project exploring how a
 South African mobile network operator can understand customer churn and plan
 appropriate retention work.
 
+## Phase 9–13 deliverables
+
+- [Phase 9 baseline notebook](notebooks/05_baseline_model.ipynb), [problem statement](docs/problem_statement.md), and [baseline results](docs/baseline_results.md).
+- [Phase 10 feature engineering notebook](notebooks/06_feature_engineering.ipynb), [feature builders](src/features.py), [dictionary](docs/feature_dictionary.md), and [results](docs/phase10_results.md).
+- [Phase 12 classification notebook](notebooks/07_classification.ipynb), [regression notebook](notebooks/08_regression.ipynb), [model card](docs/model_card.md), and [final synthetic pipeline](models/final_churn_model.joblib).
+- [Phase 13 segmentation notebook](notebooks/09_segmentation.ipynb), [segment profile](docs/segment_profile.md), and [customer segment labels](data/processed/customer_segments.csv).
+
+These later-phase notebooks use clearly labelled synthetic fallbacks because the project raw CSVs are not included in this checkout. Synthetic metrics and segment findings must not be presented as MzansiConnect project results.
+
+### Phase 9–13 checkpoint answers
+
+- **Accuracy:** it is misleading under imbalance because predicting the majority can score highly without finding churners.
+- **Preprocessing leakage:** imputers, scalers, encoders, capping limits, and feature selectors fitted on validation/test or full data leak held-out distributions.
+- **Recall vs precision:** prefer recall when missed churners are costly and capacity permits; prefer precision when outreach capacity/cost or false-contact harm dominates.
+- **Feature importance:** training impurity importance differs from permutation importance, which measures held-out score loss after shuffling a feature.
+- **k=3 vs k=6:** prefer the simpler k unless extra clusters are stable, sufficiently sized, distinct, explainable, and actionable.
+- **Clustering evaluation:** it is harder than classification because there is no observed ground truth and results depend on features, scaling, distance, and the chosen objective.
+
 ## Project overview
 
 The project brief describes an estimated churn rate of approximately 21%. The
